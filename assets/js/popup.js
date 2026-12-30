@@ -32,7 +32,7 @@
     function buildMarkup(cfg) {
         var p = cfg.prefix;
         return '' +
-            '<div id="' + p + 'Overlay" class="pp-overlay">' +
+            '<div id="' + p + 'Overlay" class="pp-overlay" style="display:none">' +
             '  <div class="pp-modal" data-lenis-prevent>' +
             '    <button type="button" class="pp-close" aria-label="Close">&times;</button>' +
             '    <div class="pp-header">' +
@@ -259,6 +259,10 @@
             form.style.display = '';
             success.style.display = 'none';
             applyPlanFrom(trigger);
+            // Hidden inline until first use: popup.css loads late, and without this
+            // the popup visibly fades OUT over the page when the CSS arrives.
+            overlay.style.display = '';
+            void overlay.offsetWidth; // apply the closed state first so it still fades in
             overlay.classList.add('pp-open');
             document.body.style.overflow = 'hidden';
             pauseLenis();
