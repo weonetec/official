@@ -6,3 +6,13 @@ Thumbs.db
 # Real SMTP credentials — copy assets/php/mail-config.sample.php to
 # mail-config.php on the server directly, never commit the real one.
 assets/php/mail-config.php
+
+# On the server only: client projects, staging copies and old-address redirects.
+# Listed here so Git and Hostinger deploys never touch or remove them.
+/project/
+/staging/
+/test/
+/sabyasachi/
+/cateye/
+/green/
+/mail-config.php

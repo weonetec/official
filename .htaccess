@@ -1,5 +1,9 @@
 RewriteEngine On
 
+# Internal notes and tooling are never public.
+RewriteRule (^|/)(\.git|\.claude|_reference|node_modules)(/|$) - [F,L]
+RewriteRule \.md$ - [F,NC,L]
+
 # index.html -> the directory it lives in (avoids two URLs for the homepage).
 # %1 captures everything BEFORE "index.html" (e.g. "test/" or "" at true
 # root) from the ORIGINAL request line, so the substitution is an absolute
@@ -19,3 +23,11 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}\.html -f
 RewriteRule ^([^.]+)$ $1.html [NC,L]
+
+# Staging copies must stay out of search engines.
+<IfModule mod_setenvif.c>
+<IfModule mod_headers.c>
+SetEnvIf Request_URI "^/(staging|test)(/|$)" WEONE_STAGING
+Header set X-Robots-Tag "noindex, nofollow" env=WEONE_STAGING
+</IfModule>
+</IfModule>

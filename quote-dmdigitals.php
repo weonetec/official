@@ -44,8 +44,8 @@ $verified = isset($_SESSION['quote_access']['dmdigitals']) && $_SESSION['quote_a
     <link rel="stylesheet" href="assets/morganite/stylesheet.css">
     <link rel="stylesheet" href="assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="assets/css/new.css?v=10">
-    <link rel="stylesheet" href="assets/css/main.css?v=57">
-    <link rel="stylesheet" href="assets/css/responsive.css?v=60">
+    <link rel="stylesheet" href="assets/css/main.css?v=58">
+    <link rel="stylesheet" href="assets/css/responsive.css?v=61">
     <link rel="stylesheet" href="assets/css/popup.css?v=13" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="assets/css/popup.css?v=13"></noscript>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css">
@@ -530,6 +530,7 @@ $verified = isset($_SESSION['quote_access']['dmdigitals']) && $_SESSION['quote_a
                         <ul class="nav-list">
                             <li><a href="./">Home</a><span class="nav-underline"></span></li>
                             <li><a href="work">Our Work</a><span class="nav-underline"></span></li>
+                            <li><a href="project-board">Project Board</a><span class="nav-underline"></span></li>
                             <li><a href="about">About Us</a><span class="nav-underline"></span></li>
                             <li><a href="blog">Blog</a><span class="nav-underline"></span></li>
                         </ul>
@@ -558,6 +559,7 @@ $verified = isset($_SESSION['quote_access']['dmdigitals']) && $_SESSION['quote_a
         <ul>
             <li><a href="./">Home<i class="ri-arrow-right-up-line mob-nav-arrow" aria-hidden="true"></i></a></li>
             <li><a href="work">Our Work<i class="ri-arrow-right-up-line mob-nav-arrow" aria-hidden="true"></i></a></li>
+            <li><a href="project-board">Project Board<i class="ri-arrow-right-up-line mob-nav-arrow" aria-hidden="true"></i></a></li>
             <li><a href="about">About Us<i class="ri-arrow-right-up-line mob-nav-arrow" aria-hidden="true"></i></a></li>
             <li><a href="blog">Blog<i class="ri-arrow-right-up-line mob-nav-arrow" aria-hidden="true"></i></a></li>
         </ul>

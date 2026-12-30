@@ -6,7 +6,10 @@ Live, public marketing site for WeOne, a web design / development / UI-UX agency
 
 - **Plain static HTML + CSS + vanilla JS (jQuery, GSAP).** No build step, no framework, no templating. `package.json` (gsap) is unused at runtime; GSAP is served from `assets/js/` or cdnjs.
 - **PHP** only for the lead/email backend (`assets/php/`) and the gated quote page `quote-dmdigitals.php`.
-- **Hosting:** Hostinger, Apache. **Git auto-deploy** from `origin` (`github.com/weonetec/official`) on `main`. Pushing to `main` = publishing live. Hostinger re-syncs the deployed folder on every deploy, so any untracked file on the server inside the site folder is wiped.
+- **Hosting:** Hostinger (Apache-compatible). GitHub repo `github.com/weonetec/official`.
+- **Release flow:** work on branch `staging` → push → `deploy.sh staging` on the server → review at `https://weone.tech/staging/` → **only after the user approves**, merge `staging` into `main`, push → `deploy.sh live` → `https://weone.tech`. `deploy.sh rollback` puts live back to its previous version. The script lives in the site's parent folder on the server and is run over SSH.
+- **Client projects live only on the server** in `/project/<name>/` (cateye, green, sabyasachi, gym, clinic), apart from WeOne's own files. They are gitignored here; never put them in this repo or loose in the site root.
+- Hostinger's own Git auto-deploy publishes `main` into `/test`, not the live site.
 - `.htaccess` strips `.html` and `index.html` (301) and serves `page` → `page.html`. Internal links and canonical URLs use the clean form (`https://weone.tech/about`, not `about.html`).
 - **Local preview:** `.claude/launch.json` → `python -m http.server 3000` (name `weone`). It does not run PHP, so forms and `quote-dmdigitals.php` can't be tested there.
 
@@ -16,6 +19,7 @@ Live, public marketing site for WeOne, a web design / development / UI-UX agency
 |---|---|
 | `index.html` | Home (largest page, ~195 KB) |
 | `about.html`, `work.html`, `pricing.html`, `blog.html` | Main nav pages |
+| `project-board.html` | Project Board: one card per project with a home page screenshot (`assets/images/project-board/*.webp`, 1440x900). Add `href` + `target="_blank" rel="noopener noreferrer"` to a `.pb-card` to turn "Link coming soon" into "Visit site". |
 | `blog-detail-<slug>.html` | Six blog posts |
 | `coming-soon.html` | Placeholder, `noindex` |
 | `quote-photography-website.html` | Client quotation page, `noindex` |
@@ -63,4 +67,4 @@ If any of these change, search the whole repo (HTML, PHP, JSON-LD, `llms.txt`, J
 
 - Commit messages: short, imperative, describing the user-visible change (see `git log`).
 - Verify visual changes in the preview at desktop and phone widths; check for horizontal overflow. `RESPONSIVE-AUDIT.md` records past breakpoint fixes and preview-tool quirks.
-- Ask before pushing: a push to `main` deploys to the live site.
+- Pushing `staging` is fine for review. Ask before merging to `main` or running `deploy.sh live`.
