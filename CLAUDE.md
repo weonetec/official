@@ -7,9 +7,10 @@ Live, public marketing site for WeOne, a web design / development / UI-UX agency
 - **Plain static HTML + CSS + vanilla JS (jQuery, GSAP).** No build step, no framework, no templating. `package.json` (gsap) is unused at runtime; GSAP is served from `assets/js/` or cdnjs.
 - **PHP** only for the lead/email backend (`assets/php/`) and the gated quote page `quote-dmdigitals.php`.
 - **Hosting:** Hostinger (Apache-compatible). GitHub repo `github.com/weonetec/official`.
-- **Release flow:** work on branch `staging` → push → `deploy.sh staging` on the server → review at `https://weone.tech/staging/` → **only after the user approves**, merge `staging` into `main`, push → `deploy.sh live` → `https://weone.tech`. `deploy.sh rollback` puts live back to its previous version. The script lives in the site's parent folder on the server and is run over SSH.
+- **Several PCs share this repo.** Always `git pull --rebase` before starting work and before pushing. Partner steps: `PARTNER-SETUP.md`.
+- **Release flow:** work on branch `staging` → push → `https://weone.tech/staging/` → **only after the user approves**, `git push origin staging:main` → `https://weone.tech`. The server pulls from GitHub by itself through a Hostinger cron job running `deploy.sh auto`; so **a push to `main` publishes live**. The script is in the site's parent folder on the server and can also be run over SSH: `staging`, `live`, `rollback` (holds live until the next `live`).
 - **Client projects live only on the server** in `/project/<name>/` (cateye, green, sabyasachi, gym, clinic, ishan-mitra, giant-fins, pratap-patra), apart from WeOne's own files. They are gitignored here; never put them in this repo or loose in the site root.
-- Hostinger's own Git auto-deploy is disconnected (checked 2026-12-30). Only `deploy.sh` updates the server.
+- Hostinger's own Git feature is not used. Do not reconnect it: it could overwrite server-only folders.
 - `.htaccess` strips `.html` and `index.html` (301) and serves `page` → `page.html`. Internal links and canonical URLs use the clean form (`https://weone.tech/about`, not `about.html`).
 - **Local preview:** `.claude/launch.json` → `python -m http.server 3000` (name `weone`). It does not run PHP, so forms and `quote-dmdigitals.php` can't be tested there.
 
