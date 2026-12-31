@@ -20,7 +20,7 @@ Live, public marketing site for WeOne, a web design / development / UI-UX agency
 |---|---|
 | `index.html` | Home (largest page, ~195 KB) |
 | `about.html`, `work.html`, `pricing.html`, `blog.html` | Main nav pages |
-| `project-board.html` | Project Board: one card per project with a home page screenshot (`assets/images/project-board/*.webp`, 1440x900). Add `href` + `target="_blank" rel="noopener noreferrer"` to a `.pb-card` to turn "Link coming soon" into "Visit site". |
+| `project-board.html` | **Internal, staging only** (`https://weone.tech/staging/project-board`): `.htaccess` returns 404 for it on the live address. Never link it from any page, `sitemap.xml` or `llms.txt`. one card per project with a home page screenshot (`assets/images/project-board/*.webp`, 1440x900). Add `href` + `target="_blank" rel="noopener noreferrer"` to a `.pb-card` to turn "Link coming soon" into "Visit site". |
 | `blog-detail-<slug>.html` | Six blog posts |
 | `coming-soon.html` | Placeholder, `noindex` |
 | `quote-photography-website.html` | Client quotation page, `noindex` |

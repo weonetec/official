@@ -488,7 +488,7 @@
 ───────────────────────────────────────────────────────── */
 @media (max-width: 1199px) {
     /* Header */
-    .nav-list { gap: 36px; }
+    .nav-list { gap: 60px; }
 
     /* Header CTA – removed below 1200px, not just shrunk to icon-only.
        .header-cta sits in a Bootstrap col-lg-2 (~16.667%) column that's

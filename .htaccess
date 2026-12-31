@@ -4,6 +4,10 @@ RewriteEngine On
 RewriteRule (^|/)(\.git|\.claude|_reference|node_modules)(/|$) - [F,L]
 RewriteRule \.md$ - [F,NC,L]
 
+# The Project Board is internal: it opens on /staging only, never on the live address.
+RewriteCond %{REQUEST_URI} ^/(project-board|assets/images/project-board)(\.html|/|$) [NC]
+RewriteRule ^ - [R=404,L]
+
 # index.html -> the directory it lives in (avoids two URLs for the homepage).
 # %1 captures everything BEFORE "index.html" (e.g. "test/" or "" at true
 # root) from the ORIGINAL request line, so the substitution is an absolute
